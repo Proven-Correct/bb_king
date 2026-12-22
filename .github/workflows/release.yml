@@ -1,0 +1,81 @@
+# Publishes a release when a tag v<version> is pushed: the wheels and the source
+# distribution to PyPI, then the crate to crates.io. Both registries trust this workflow
+# by name (OIDC), so no token is stored. A published version can never be replaced.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: The tag must name the version in Cargo.toml
+        run: |
+          version=$(cargo metadata --no-deps --format-version 1 |
+            jq -r '.packages[] | select(.name == "bb_king") | .version')
+          test "$GITHUB_REF_NAME" = "v$version"
+
+  wheels:
+    needs: version
+    uses: ./.github/workflows/wheels.yml
+
+  pypi:
+    needs: wheels
+    runs-on: ubuntu-24.04
+    environment:
+      name: pypi
+      url: https://pypi.org/p/bb_king
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Six wheels and one source distribution
+        run: |
+          ls -l dist
+          test "$(find dist -name '*.whl' | wc -l)" -eq 6
+          test "$(find dist -name '*.tar.gz' | wc -l)" -eq 1
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  crate:
+    needs: pypi
+    runs-on: ubuntu-24.04
+    environment: crates-io
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      # crates.io accepts a trusted publisher only for a crate that exists, so the first
+      # version is published by hand and skipped here.
+      - name: Is this version on crates.io already?
+        id: published
+        run: |
+          status=$(curl -s -o /dev/null -w '%{http_code}' -A 'bb_king release workflow' \
+            "https://crates.io/api/v1/crates/bb_king/${GITHUB_REF_NAME#v}")
+          case $status in
+            200) echo "done=true" >> "$GITHUB_OUTPUT" ;;
+            404) echo "done=false" >> "$GITHUB_OUTPUT" ;;
+            *) echo "crates.io answered $status" >&2; exit 1 ;;
+          esac
+      - if: steps.published.outputs.done == 'false'
+        run: rustup toolchain install
+      - if: steps.published.outputs.done == 'false'
+        id: auth
+        uses: rust-lang/crates-io-auth-action@v1
+      - if: steps.published.outputs.done == 'false'
+        run: cargo publish -p bb_king --locked
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}

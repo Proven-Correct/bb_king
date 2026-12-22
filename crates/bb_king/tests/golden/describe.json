@@ -1,0 +1,694 @@
+{
+  "tags": [
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/b]",
+          "args": [],
+          "before": "[b]",
+          "id": "plain"
+        }
+      ],
+      "inside": [],
+      "name": "b"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/i]",
+          "args": [],
+          "before": "[i]",
+          "id": "plain"
+        }
+      ],
+      "inside": [],
+      "name": "i"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/u]",
+          "args": [],
+          "before": "[u]",
+          "id": "plain"
+        }
+      ],
+      "inside": [],
+      "name": "u"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/s]",
+          "args": [],
+          "before": "[s]",
+          "id": "plain"
+        }
+      ],
+      "inside": [],
+      "name": "s"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/sub]",
+          "args": [],
+          "before": "[sub]",
+          "id": "plain"
+        }
+      ],
+      "inside": [],
+      "name": "sub"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/sup]",
+          "args": [],
+          "before": "[sup]",
+          "id": "plain"
+        }
+      ],
+      "inside": [],
+      "name": "sup"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/tt]",
+          "args": [],
+          "before": "[tt]",
+          "id": "plain"
+        }
+      ],
+      "inside": [],
+      "name": "tt"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/color]",
+          "args": [
+            {
+              "name": "value",
+              "type": "color"
+            }
+          ],
+          "before": "[color=\"{value}\"]",
+          "id": "value"
+        }
+      ],
+      "inside": [],
+      "name": "color"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/size]",
+          "args": [
+            {
+              "name": "value",
+              "type": "size"
+            }
+          ],
+          "before": "[size=\"{value}\"]",
+          "id": "value"
+        }
+      ],
+      "inside": [],
+      "name": "size"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/font]",
+          "args": [
+            {
+              "name": "value",
+              "type": "font"
+            }
+          ],
+          "before": "[font=\"{value}\"]",
+          "id": "value"
+        }
+      ],
+      "inside": [],
+      "name": "font"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "",
+          "args": [],
+          "before": "[br]",
+          "id": "plain"
+        }
+      ],
+      "inside": [],
+      "name": "br"
+    },
+    {
+      "block": true,
+      "forms": [
+        {
+          "after": "",
+          "args": [],
+          "before": "[hr]",
+          "id": "plain"
+        }
+      ],
+      "inside": [],
+      "name": "hr"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/glow]",
+          "args": [],
+          "before": "[glow]",
+          "id": "plain"
+        }
+      ],
+      "inside": [],
+      "name": "glow"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/shadow]",
+          "args": [],
+          "before": "[shadow]",
+          "id": "plain"
+        }
+      ],
+      "inside": [],
+      "name": "shadow"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/move]",
+          "args": [],
+          "before": "[move]",
+          "id": "plain"
+        }
+      ],
+      "inside": [],
+      "name": "move"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/abbr]",
+          "args": [
+            {
+              "name": "title",
+              "type": "text"
+            }
+          ],
+          "before": "[abbr=\"{title}\"]",
+          "id": "value"
+        }
+      ],
+      "inside": [],
+      "name": "abbr"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/acronym]",
+          "args": [
+            {
+              "name": "title",
+              "type": "text"
+            }
+          ],
+          "before": "[acronym=\"{title}\"]",
+          "id": "value"
+        }
+      ],
+      "inside": [],
+      "name": "acronym"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/url]",
+          "args": [],
+          "before": "[url]",
+          "id": "plain"
+        },
+        {
+          "after": "[/url]",
+          "args": [
+            {
+              "name": "url",
+              "type": "url"
+            }
+          ],
+          "before": "[url={url}]",
+          "id": "labelled"
+        }
+      ],
+      "inside": [],
+      "name": "url"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/iurl]",
+          "args": [],
+          "before": "[iurl]",
+          "id": "plain"
+        },
+        {
+          "after": "[/iurl]",
+          "args": [
+            {
+              "name": "url",
+              "type": "url"
+            }
+          ],
+          "before": "[iurl={url}]",
+          "id": "labelled"
+        }
+      ],
+      "inside": [],
+      "name": "iurl"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/email]",
+          "args": [],
+          "before": "[email]",
+          "id": "plain"
+        },
+        {
+          "after": "[/email]",
+          "args": [
+            {
+              "name": "address",
+              "type": "text"
+            }
+          ],
+          "before": "[email={address}]",
+          "id": "labelled"
+        }
+      ],
+      "inside": [],
+      "name": "email"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/img]",
+          "args": [],
+          "before": "[img]",
+          "id": "plain"
+        },
+        {
+          "after": "[/img]",
+          "args": [
+            {
+              "max": 2000,
+              "min": 1,
+              "name": "width",
+              "type": "integer"
+            },
+            {
+              "max": 2000,
+              "min": 1,
+              "name": "height",
+              "type": "integer"
+            }
+          ],
+          "before": "[img width={width} height={height}]",
+          "id": "sized"
+        }
+      ],
+      "inside": [],
+      "name": "img"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/nobbc]",
+          "args": [],
+          "before": "[nobbc]",
+          "id": "plain"
+        }
+      ],
+      "inside": [],
+      "name": "nobbc"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/anchor]",
+          "args": [],
+          "before": "[anchor]",
+          "id": "plain"
+        }
+      ],
+      "inside": [],
+      "name": "anchor"
+    },
+    {
+      "block": false,
+      "forms": [
+        {
+          "after": "[/member]",
+          "args": [],
+          "before": "[member]",
+          "id": "plain"
+        },
+        {
+          "after": "[/member]",
+          "args": [
+            {
+              "max": 9223372036854775807,
+              "min": -9223372036854775808,
+              "name": "id",
+              "type": "integer"
+            }
+          ],
+          "before": "[member={id}]",
+          "id": "value"
+        }
+      ],
+      "inside": [],
+      "name": "member"
+    },
+    {
+      "block": true,
+      "forms": [
+        {
+          "after": "[/quote]",
+          "args": [],
+          "before": "[quote]",
+          "id": "plain"
+        },
+        {
+          "after": "[/quote]",
+          "args": [
+            {
+              "name": "author",
+              "type": "text"
+            }
+          ],
+          "before": "[quote author=\"{author}\"]",
+          "id": "attributed"
+        },
+        {
+          "after": "[/quote]",
+          "args": [
+            {
+              "name": "author",
+              "type": "text"
+            },
+            {
+              "max": 9223372036854775807,
+              "min": 0,
+              "name": "post",
+              "type": "integer"
+            }
+          ],
+          "before": "[quote author=\"{author}\" post={post}]",
+          "id": "post"
+        }
+      ],
+      "inside": [],
+      "name": "quote"
+    },
+    {
+      "block": true,
+      "forms": [
+        {
+          "after": "[/code]",
+          "args": [],
+          "before": "[code]",
+          "id": "plain"
+        },
+        {
+          "after": "[/code]",
+          "args": [
+            {
+              "name": "language",
+              "type": "text"
+            }
+          ],
+          "before": "[code={language}]",
+          "id": "language"
+        }
+      ],
+      "inside": [],
+      "name": "code"
+    },
+    {
+      "block": true,
+      "forms": [
+        {
+          "after": "[/pre]",
+          "args": [],
+          "before": "[pre]",
+          "id": "plain"
+        }
+      ],
+      "inside": [],
+      "name": "pre"
+    },
+    {
+      "block": true,
+      "forms": [
+        {
+          "after": "\n[/list]",
+          "args": [],
+          "before": "[list]\n[*]",
+          "id": "plain"
+        },
+        {
+          "after": "\n[/list]",
+          "args": [
+            {
+              "name": "type",
+              "type": "one_of",
+              "values": [
+                "decimal",
+                "lower-alpha",
+                "upper-alpha",
+                "lower-roman",
+                "upper-roman"
+              ]
+            }
+          ],
+          "before": "[list type={type}]\n[*]",
+          "id": "ordered"
+        }
+      ],
+      "inside": [],
+      "name": "list"
+    },
+    {
+      "block": true,
+      "forms": [
+        {
+          "after": "[/li]",
+          "args": [],
+          "before": "[li]",
+          "id": "plain"
+        }
+      ],
+      "inside": [
+        "list"
+      ],
+      "name": "li"
+    },
+    {
+      "block": true,
+      "forms": [
+        {
+          "after": "[/td]\n[/tr]\n[/table]",
+          "args": [],
+          "before": "[table]\n[tr]\n[td]",
+          "id": "plain"
+        }
+      ],
+      "inside": [],
+      "name": "table"
+    },
+    {
+      "block": true,
+      "forms": [
+        {
+          "after": "[/td]\n[/tr]",
+          "args": [],
+          "before": "[tr]\n[td]",
+          "id": "plain"
+        }
+      ],
+      "inside": [
+        "table"
+      ],
+      "name": "tr"
+    },
+    {
+      "block": true,
+      "forms": [
+        {
+          "after": "[/td]",
+          "args": [],
+          "before": "[td]",
+          "id": "plain"
+        }
+      ],
+      "inside": [
+        "tr"
+      ],
+      "name": "td"
+    },
+    {
+      "block": true,
+      "forms": [
+        {
+          "after": "[/th]",
+          "args": [],
+          "before": "[th]",
+          "id": "plain"
+        }
+      ],
+      "inside": [
+        "tr"
+      ],
+      "name": "th"
+    },
+    {
+      "block": true,
+      "forms": [
+        {
+          "after": "[/align]",
+          "args": [
+            {
+              "name": "side",
+              "type": "one_of",
+              "values": [
+                "left",
+                "center",
+                "right",
+                "justify"
+              ]
+            }
+          ],
+          "before": "[align=\"{side}\"]",
+          "id": "value"
+        }
+      ],
+      "inside": [],
+      "name": "align"
+    },
+    {
+      "block": true,
+      "forms": [
+        {
+          "after": "[/left]",
+          "args": [],
+          "before": "[left]",
+          "id": "plain"
+        }
+      ],
+      "inside": [],
+      "name": "left"
+    },
+    {
+      "block": true,
+      "forms": [
+        {
+          "after": "[/center]",
+          "args": [],
+          "before": "[center]",
+          "id": "plain"
+        }
+      ],
+      "inside": [],
+      "name": "center"
+    },
+    {
+      "block": true,
+      "forms": [
+        {
+          "after": "[/right]",
+          "args": [],
+          "before": "[right]",
+          "id": "plain"
+        }
+      ],
+      "inside": [],
+      "name": "right"
+    },
+    {
+      "block": true,
+      "forms": [
+        {
+          "after": "[/spoiler]",
+          "args": [],
+          "before": "[spoiler]",
+          "id": "plain"
+        },
+        {
+          "after": "[/spoiler]",
+          "args": [
+            {
+              "name": "title",
+              "type": "text"
+            }
+          ],
+          "before": "[spoiler=\"{title}\"]",
+          "id": "value"
+        }
+      ],
+      "inside": [],
+      "name": "spoiler"
+    },
+    {
+      "block": true,
+      "forms": [
+        {
+          "after": "[/me]",
+          "args": [
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "before": "[me=\"{name}\"]",
+          "id": "value"
+        }
+      ],
+      "inside": [],
+      "name": "me"
+    }
+  ],
+  "version": 1
+}

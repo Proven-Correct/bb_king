@@ -1,0 +1,22 @@
+# Fuzz targets for cargo-fuzz. Outside the workspace because they need nightly Rust.
+[package]
+name = "bb_king_fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+bb_king = { path = "../crates/bb_king" }
+libfuzzer-sys = "0.4"
+
+[[bin]]
+name = "document"
+path = "fuzz_targets/document.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]

@@ -1,0 +1,585 @@
+[
+ {
+  "id": "bold",
+  "source": "[b]hello[/b]",
+  "html": "<strong>hello</strong>"
+ },
+ {
+  "id": "italic",
+  "source": "[i]hello[/i]",
+  "html": "<em>hello</em>"
+ },
+ {
+  "id": "underline",
+  "source": "[u]hello[/u]",
+  "html": "<u>hello</u>"
+ },
+ {
+  "id": "strikethrough",
+  "source": "[s]hello[/s]",
+  "html": "<del>hello</del>"
+ },
+ {
+  "id": "subscript",
+  "source": "[sub]2[/sub]",
+  "html": "<sub>2</sub>"
+ },
+ {
+  "id": "superscript",
+  "source": "[sup]2[/sup]",
+  "html": "<sup>2</sup>"
+ },
+ {
+  "id": "nested_inline",
+  "source": "[b][i]bold italic[/i][/b]",
+  "html": "<strong><em>bold italic</em></strong>"
+ },
+ {
+  "id": "case_insensitive",
+  "source": "[B]hello[/B]",
+  "html": "<strong>hello</strong>"
+ },
+ {
+  "id": "color_hex",
+  "source": "[color=#FF0000]red[/color]",
+  "html": "<span style=\"color: #FF0000\">red</span>"
+ },
+ {
+  "id": "color_named",
+  "source": "[color=blue]blue[/color]",
+  "html": "<span style=\"color: blue\">blue</span>"
+ },
+ {
+  "id": "color_invalid",
+  "source": "[color=<script>]text[/color]",
+  "html": "text"
+ },
+ {
+  "id": "size",
+  "source": "[size=14px]big[/size]",
+  "html": "<span style=\"font-size: 14px\">big</span>"
+ },
+ {
+  "id": "size_invalid",
+  "source": "[size=999999px]text[/size]",
+  "html": "text"
+ },
+ {
+  "id": "font",
+  "source": "[font=Arial]text[/font]",
+  "html": "<span style=\"font-family: Arial\">text</span>"
+ },
+ {
+  "id": "font_invalid",
+  "source": "[font=Arial<script>]text[/font]",
+  "html": "text"
+ },
+ {
+  "id": "url_with_value",
+  "source": "[url=https://example.com]Click here[/url]",
+  "html": "<a href=\"https://example.com\" rel=\"nofollow noopener\">Click here</a>"
+ },
+ {
+  "id": "url_content_as_link",
+  "source": "[url]https://example.com[/url]",
+  "html": "<a href=\"https://example.com\" rel=\"nofollow noopener\">https://example.com</a>"
+ },
+ {
+  "id": "bare_url_query_string_single_escaped",
+  "source": "[url]https://example.com/?a=1&b=2[/url]",
+  "html": "<a href=\"https://example.com/?a=1&amp;b=2\" rel=\"nofollow noopener\">https://example.com/?a=1&amp;b=2</a>"
+ },
+ {
+  "id": "url_javascript_blocked",
+  "source": "[url=javascript:alert(1)]click[/url]",
+  "html": "click"
+ },
+ {
+  "id": "url_data_blocked",
+  "source": "[url=data:text/html,<script>]click[/url]",
+  "html": "click"
+ },
+ {
+  "id": "email",
+  "source": "[email]test@example.com[/email]",
+  "html": "<a href=\"mailto:test@example.com\">test@example.com</a>"
+ },
+ {
+  "id": "email_with_value",
+  "source": "[email=test@example.com]Email me[/email]",
+  "html": "<a href=\"mailto:test@example.com\">Email me</a>"
+ },
+ {
+  "id": "img",
+  "source": "[img]https://example.com/pic.jpg[/img]",
+  "html": "<img src=\"https://example.com/pic.jpg\" alt=\"\" loading=\"lazy\">"
+ },
+ {
+  "id": "img_javascript_blocked",
+  "source": "[img]javascript:alert(1)[/img]",
+  "html": ""
+ },
+ {
+  "id": "quote",
+  "source": "[quote]Some quote[/quote]",
+  "html": "<blockquote class=\"agora-quote\">Some quote</blockquote>"
+ },
+ {
+  "id": "quote_with_author",
+  "source": "[quote=Alice]Her words[/quote]",
+  "html": "<blockquote class=\"agora-quote\" data-author=\"Alice\"><cite>Alice</cite>Her words</blockquote>"
+ },
+ {
+  "id": "quote_with_author_and_post_id",
+  "source": "[quote=Alice post=42]Her words[/quote]",
+  "html": "<blockquote class=\"agora-quote\" data-author=\"Alice\" data-post-id=\"42\"><cite>Alice</cite>Her words</blockquote>"
+ },
+ {
+  "id": "code",
+  "source": "[code]print('hello')[/code]",
+  "html": "<pre><code>print(&#x27;hello&#x27;)</code></pre>"
+ },
+ {
+  "id": "code_with_language",
+  "source": "[code=python]x = 1[/code]",
+  "html": "<pre><code class=\"language-python\">x = 1</code></pre>"
+ },
+ {
+  "id": "code_no_nesting",
+  "source": "[code][b]not bold[/b][/code]",
+  "html": "<pre><code>[b]not bold[/b]</code></pre>"
+ },
+ {
+  "id": "nested_quotes",
+  "source": "[quote=Alice][quote=Bob]inner[/quote]outer[/quote]",
+  "html": "<blockquote class=\"agora-quote\" data-author=\"Alice\"><cite>Alice</cite><blockquote class=\"agora-quote\" data-author=\"Bob\"><cite>Bob</cite>inner</blockquote>outer</blockquote>"
+ },
+ {
+  "id": "spoiler",
+  "source": "[spoiler]hidden[/spoiler]",
+  "html": "<details class=\"agora-spoiler\"><summary>Spoiler</summary><div class=\"agora-spoiler-content\">hidden</div></details>"
+ },
+ {
+  "id": "spoiler_with_title",
+  "source": "[spoiler=Plot twist]hidden[/spoiler]",
+  "html": "<details class=\"agora-spoiler\"><summary>Plot twist</summary><div class=\"agora-spoiler-content\">hidden</div></details>"
+ },
+ {
+  "id": "align",
+  "source": "[align=center]centered[/align]",
+  "html": "<div style=\"text-align: center\">centered</div>"
+ },
+ {
+  "id": "align_invalid",
+  "source": "[align=evil]text[/align]",
+  "html": "text"
+ },
+ {
+  "id": "unordered_list_star",
+  "source": "[list][*]one[*]two[/list]",
+  "html": "<ul><li>one</li><li>two</li></ul>"
+ },
+ {
+  "id": "ordered_list",
+  "source": "[list=1][*]first[*]second[/list]",
+  "html": "<ol type=\"1\"><li>first</li><li>second</li></ol>"
+ },
+ {
+  "id": "list_with_li",
+  "source": "[list][li]alpha[/li][li]beta[/li][/list]",
+  "html": "<ul><li>alpha</li><li>beta</li></ul>"
+ },
+ {
+  "id": "table",
+  "source": "[table][tr][td]cell[/td][/tr][/table]",
+  "html": "<table class=\"agora-table\"><tr><td>cell</td></tr></table>"
+ },
+ {
+  "id": "hr",
+  "source": "[hr]",
+  "html": "<hr>"
+ },
+ {
+  "id": "member",
+  "source": "[member]alice[/member]",
+  "mention_links": {
+   "alice": "/forum/profile/alice/"
+  },
+  "html": "<a href=\"/forum/profile/alice/\" class=\"agora-member-link\">@alice</a>",
+  "differs": "The host supplies the link; Agora builds it from the name."
+ },
+ {
+  "id": "anchor",
+  "source": "[anchor]section1[/anchor]",
+  "html": "<a id=\"anchor-section1\"></a>",
+  "differs": "Ids carry a prefix."
+ },
+ {
+  "id": "plain_text_escaped",
+  "source": "<script>alert(1)</script>",
+  "html": "&lt;script&gt;alert(1)&lt;/script&gt;"
+ },
+ {
+  "id": "newlines_converted",
+  "source": "line1\nline2",
+  "html": "line1<br>\nline2"
+ },
+ {
+  "id": "empty_input",
+  "source": "",
+  "html": ""
+ },
+ {
+  "id": "unmatched_tags",
+  "source": "[b]no closing",
+  "html": "[b]no closing"
+ },
+ {
+  "id": "unrecognized_tags",
+  "source": "[fake]content[/fake]",
+  "html": "[fake]content[/fake]"
+ },
+ {
+  "id": "img_query_string_single_escaped",
+  "source": "[img]https://ex.com/a.png?w=1&h=2[/img]",
+  "html": "<img src=\"https://ex.com/a.png?w=1&amp;h=2\" alt=\"\" loading=\"lazy\">"
+ },
+ {
+  "id": "email_address_single_escaped",
+  "source": "[email]a&b@ex.com[/email]",
+  "html": "<a href=\"mailto:a&amp;b@ex.com\">a&amp;b@ex.com</a>"
+ },
+ {
+  "id": "member_username_single_escaped",
+  "source": "[member]a&b[/member]",
+  "mention_links": {
+   "a&b": "/forum/profile/a&b/"
+  },
+  "html": "<a href=\"/forum/profile/a&amp;b/\" class=\"agora-member-link\">@a&amp;b</a>",
+  "differs": "The host supplies the link; Agora builds it from the name."
+ },
+ {
+  "id": "anchor_name_single_escaped",
+  "source": "[anchor]a&b[/anchor]",
+  "html": "<a id=\"anchor-a&amp;b\"></a>",
+  "differs": "Ids carry a prefix."
+ },
+ {
+  "id": "url_label_is_still_parsed",
+  "source": "[url=https://ex.com/][b]label[/b][/url]",
+  "html": "<a href=\"https://ex.com/\" rel=\"nofollow noopener\"><strong>label</strong></a>"
+ },
+ {
+  "id": "dead_allow_nesting_flag_is_not_reintroduced",
+  "source": "[img][b]/a.png[/b][/img]",
+  "html": "<img src=\"[b]/a.png[/b]\" alt=\"\" loading=\"lazy\">",
+  "differs": "Agora checks its parser table here. What that protects is that the content of an image is never parsed."
+ },
+ {
+  "id": "value_form_shows_the_label",
+  "source": "[email=bob@example.com]Mail Bob[/email]",
+  "html": "<a href=\"mailto:bob@example.com\">Mail Bob</a>"
+ },
+ {
+  "id": "value_form_escapes_the_label",
+  "source": "[email=bob@example.com]Tom & <b>Jerry</b>[/email]",
+  "html": "<a href=\"mailto:bob@example.com\">Tom &amp; &lt;b&gt;Jerry&lt;/b&gt;</a>"
+ },
+ {
+  "id": "empty_label_falls_back_to_the_address",
+  "source": "[email=bob@example.com][/email]",
+  "html": "<a href=\"mailto:bob@example.com\">bob@example.com</a>"
+ },
+ {
+  "id": "url_value_newline",
+  "source": "[url=http://ex.com/\npath]y[/url]",
+  "html": "<a href=\"http://ex.com/path\" rel=\"nofollow noopener\">y</a>"
+ },
+ {
+  "id": "img_content_newline",
+  "source": "[img]http://ex.com/a\nb.png[/img]",
+  "html": "<img src=\"http://ex.com/ab.png\" alt=\"\" loading=\"lazy\">"
+ },
+ {
+  "id": "email_content_newline",
+  "source": "[email]a\nb@ex.com[/email]",
+  "html": "<a href=\"mailto:ab@ex.com\">a\nb@ex.com</a>"
+ },
+ {
+  "id": "anchor_content_newline",
+  "source": "[anchor]aa\nbb[/anchor]",
+  "html": "<a id=\"anchor-aabb\"></a>",
+  "differs": "Ids carry a prefix."
+ },
+ {
+  "id": "member_content_newline",
+  "source": "[member]aa\nbb[/member]",
+  "mention_links": {
+   "aabb": "/forum/profile/aabb/"
+  },
+  "html": "<a href=\"/forum/profile/aabb/\" class=\"agora-member-link\">@aabb</a>",
+  "differs": "The host supplies the link; Agora builds it from the name."
+ },
+ {
+  "id": "code_language_stays_a_single_css_class",
+  "source": "[code=language-py\nthon]x[/code]",
+  "html": "<pre><code class=\"language-language-python\">x</code></pre>"
+ },
+ {
+  "id": "newlines_in_text_still_become_br",
+  "source": "line1\nline2",
+  "html": "line1<br>\nline2"
+ },
+ {
+  "id": "newlines_inside_a_block_are_still_left_alone",
+  "source": "[code]a\nb[/code]",
+  "html": "<pre><code>a\nb</code></pre>"
+ },
+ {
+  "id": "text_after_an_inner_block_stays_inside_the_outer_one",
+  "source": "[quote][code]x[/code]tail\nend[/quote]",
+  "html": "<blockquote class=\"agora-quote\"><pre><code>x</code></pre>tail<br>\nend</blockquote>",
+  "differs": "Text in a quote keeps its line breaks."
+ },
+ {
+  "id": "text_after_the_block_closes_still_gets_br",
+  "source": "[code]a[/code]after\nx",
+  "html": "<pre><code>a</code></pre>after<br>\nx"
+ },
+ {
+  "id": "deep_nesting_does_not_raise",
+  "source": [
+   [
+    "[b]",
+    5000
+   ],
+   [
+    "x",
+    1
+   ],
+   [
+    "[/b]",
+    5000
+   ]
+  ],
+  "html": [
+   [
+    "<strong>",
+    64
+   ],
+   [
+    "[b]",
+    4936
+   ],
+   [
+    "x",
+    1
+   ],
+   [
+    "[/b]",
+    4936
+   ],
+   [
+    "</strong>",
+    64
+   ]
+  ]
+ },
+ {
+  "id": "nesting_stops_at_the_ceiling",
+  "source": [
+   [
+    "[b]",
+    5000
+   ],
+   [
+    "x",
+    1
+   ],
+   [
+    "[/b]",
+    5000
+   ]
+  ],
+  "html": [
+   [
+    "<strong>",
+    64
+   ],
+   [
+    "[b]",
+    4936
+   ],
+   [
+    "x",
+    1
+   ],
+   [
+    "[/b]",
+    4936
+   ],
+   [
+    "</strong>",
+    64
+   ]
+  ]
+ },
+ {
+  "id": "content_at_the_ceiling_is_fully_parsed",
+  "source": [
+   [
+    "[quote]",
+    64
+   ],
+   [
+    "hi",
+    1
+   ],
+   [
+    "[/quote]",
+    64
+   ]
+  ],
+  "html": [
+   [
+    "<blockquote class=\"agora-quote\">",
+    64
+   ],
+   [
+    "hi",
+    1
+   ],
+   [
+    "</blockquote>",
+    64
+   ]
+  ]
+ },
+ {
+  "id": "ceiling_is_deep_enough_for_real_posts",
+  "source": [
+   [
+    "[b]",
+    50
+   ],
+   [
+    "x",
+    1
+   ],
+   [
+    "[/b]",
+    50
+   ]
+  ],
+  "html": [
+   [
+    "<strong>",
+    50
+   ],
+   [
+    "x",
+    1
+   ],
+   [
+    "</strong>",
+    50
+   ]
+  ]
+ },
+ {
+  "id": "deep_nesting_is_bounded_work",
+  "source": [
+   [
+    "[b]",
+    5000
+   ],
+   [
+    "x",
+    1
+   ],
+   [
+    "[/b]",
+    5000
+   ]
+  ],
+  "html": [
+   [
+    "<strong>",
+    64
+   ],
+   [
+    "[b]",
+    4936
+   ],
+   [
+    "x",
+    1
+   ],
+   [
+    "[/b]",
+    4936
+   ],
+   [
+    "</strong>",
+    64
+   ]
+  ],
+  "differs": "Agora measures time. Here tests/parse.rs counts steps."
+ },
+ {
+  "id": "nesting_cost_scales_linearly",
+  "source": [
+   [
+    "[b]",
+    2000
+   ],
+   [
+    "x",
+    1
+   ],
+   [
+    "[/b]",
+    2000
+   ]
+  ],
+  "html": [
+   [
+    "<strong>",
+    64
+   ],
+   [
+    "[b]",
+    1936
+   ],
+   [
+    "x",
+    1
+   ],
+   [
+    "[/b]",
+    1936
+   ],
+   [
+    "</strong>",
+    64
+   ]
+  ],
+  "differs": "Agora measures time. Here tests/parse.rs counts steps."
+ },
+ {
+  "id": "unmatched_open_tags_are_bounded",
+  "source": [
+   [
+    "[b]",
+    20000
+   ]
+  ],
+  "html": [
+   [
+    "[b]",
+    20000
+   ]
+  ],
+  "differs": "Agora measures time. Here tests/parse.rs counts steps."
+ }
+]

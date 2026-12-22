@@ -1,0 +1,456 @@
+[
+ {
+  "id": "size_scale_1",
+  "source": "[size=1]x[/size]",
+  "html": "<span style=\"font-size: 0.7em\">x</span>"
+ },
+ {
+  "id": "size_scale_3",
+  "source": "[size=3]x[/size]",
+  "html": "<span style=\"font-size: 1.35em\">x</span>"
+ },
+ {
+  "id": "size_scale_7",
+  "source": "[size=7]x[/size]",
+  "html": "<span style=\"font-size: 3.95em\">x</span>"
+ },
+ {
+  "id": "size_points",
+  "source": "[size=12]x[/size]",
+  "html": "<span style=\"font-size: 12pt\">x</span>"
+ },
+ {
+  "id": "color_injection",
+  "source": "[color=red;position:fixed]x[/color]",
+  "html": "x"
+ },
+ {
+  "id": "font_list",
+  "source": "[font=Verdana, sans-serif]x[/font]",
+  "html": "<span style=\"font-family: Verdana, sans-serif\">x</span>"
+ },
+ {
+  "id": "font_injection",
+  "source": "[font=Arial;background:url(//e.example)]x[/font]",
+  "html": "x"
+ },
+ {
+  "id": "value_missing",
+  "source": "[color]x[/color]",
+  "html": "x"
+ },
+ {
+  "id": "iurl",
+  "source": "[iurl=/a]x[/iurl]",
+  "html": "<a href=\"/a\" rel=\"nofollow noopener\">x</a>"
+ },
+ {
+  "id": "url_to_anchor",
+  "source": "[url=#top]up[/url][anchor]top[/anchor]",
+  "html": "<a href=\"#anchor-top\" rel=\"nofollow noopener\">up</a><a id=\"anchor-top\"></a>"
+ },
+ {
+  "id": "url_empty_fragment",
+  "source": "[url=#]up[/url]",
+  "html": "<a href=\"#\" rel=\"nofollow noopener\">up</a>"
+ },
+ {
+  "id": "url_in_url",
+  "source": "[url=/a]x[url=/b]y[/url][/url]",
+  "html": "<a href=\"/a\" rel=\"nofollow noopener\">xy</a>"
+ },
+ {
+  "id": "email_in_url",
+  "source": "[url=/a]x[email]b@e.example[/email][anchor]q[/anchor][/url]",
+  "html": "<a href=\"/a\" rel=\"nofollow noopener\">xb@e.example</a>"
+ },
+ {
+  "id": "url_split_by_tab",
+  "source": "[url=java\tscript:alert(1)]x[/url]",
+  "html": "x"
+ },
+ {
+  "id": "url_two_slashes",
+  "source": "[url=//evil.example/]x[/url]",
+  "html": "x"
+ },
+ {
+  "id": "url_slash_backslash",
+  "source": "[url=/\\evil.example/]x[/url]",
+  "html": "x"
+ },
+ {
+  "id": "url_relative_query_with_colon",
+  "source": "[url=?t=12:30]x[/url]",
+  "html": "<a href=\"?t=12:30\" rel=\"nofollow noopener\">x</a>"
+ },
+ {
+  "id": "url_empty",
+  "source": "[url][/url]",
+  "html": ""
+ },
+ {
+  "id": "url_formatted_content",
+  "source": "[url][b]/a[/b][/url]",
+  "html": "<a href=\"/a\" rel=\"nofollow noopener\"><strong>/a</strong></a>"
+ },
+ {
+  "id": "email_label_is_verbatim",
+  "source": "[email=bob@e.example]Mail [b]Bob[/b][/email]",
+  "html": "<a href=\"mailto:bob@e.example\">Mail [b]Bob[/b]</a>"
+ },
+ {
+  "id": "email_empty",
+  "source": "[email][/email]",
+  "html": ""
+ },
+ {
+  "id": "img_dimensions",
+  "source": "[img width=100 height=80]/a.png[/img]",
+  "html": "<img src=\"/a.png\" alt=\"\" loading=\"lazy\" width=\"100\" height=\"80\">"
+ },
+ {
+  "id": "img_clamped",
+  "source": "[img width=99999]/a.png[/img]",
+  "html": "<img src=\"/a.png\" alt=\"\" loading=\"lazy\" width=\"2000\">"
+ },
+ {
+  "id": "img_huge_dimension",
+  "source": "[img width=99999999999999999999999]/a.png[/img]",
+  "html": "<img src=\"/a.png\" alt=\"\" loading=\"lazy\" width=\"2000\">"
+ },
+ {
+  "id": "img_bad_dimensions",
+  "source": "[img width=0 height=wide]/a.png[/img]",
+  "html": "<img src=\"/a.png\" alt=\"\" loading=\"lazy\">"
+ },
+ {
+  "id": "img_data_url",
+  "source": "[img]data:image/png;base64,AA[/img]",
+  "html": ""
+ },
+ {
+  "id": "quote_smf",
+  "source": "[quote author=Bob link=msg=5 date=1700000000]x[/quote]",
+  "html": "<blockquote class=\"agora-quote\" data-author=\"Bob\"><cite>Bob</cite>x</blockquote>"
+ },
+ {
+  "id": "quote_huge_post_id",
+  "source": "[quote=Bob post=999999999999999999999999999999]x[/quote]",
+  "html": "<blockquote class=\"agora-quote\" data-author=\"Bob\"><cite>Bob</cite>x</blockquote>"
+ },
+ {
+  "id": "quote_breakout",
+  "source": "[quote=a > @bob <img src=q onerror=x>]hi[/quote]",
+  "mention_links": {
+   "bob": "/u/bob/"
+  },
+  "html": "<blockquote class=\"agora-quote\" data-author=\"a &gt; @bob &lt;img src=q onerror=x&gt;\"><cite>a &gt; @bob &lt;img src=q onerror=x&gt;</cite>hi</blockquote>"
+ },
+ {
+  "id": "quote_lines",
+  "source": "[quote]a\nb[/quote]",
+  "html": "<blockquote class=\"agora-quote\">a<br>\nb</blockquote>"
+ },
+ {
+  "id": "code_language_symbols",
+  "source": "[code=c++]x[/code]",
+  "html": "<pre><code class=\"language-c++\">x</code></pre>"
+ },
+ {
+  "id": "code_language_two_classes",
+  "source": "[code=py agora-quote]x[/code]",
+  "html": "<pre><code>x</code></pre>"
+ },
+ {
+  "id": "code_edges",
+  "source": "[code]\n\na\n[/code]",
+  "html": "<pre><code>\na</code></pre>"
+ },
+ {
+  "id": "list_keyed",
+  "source": "[list type=lower-alpha][*]x[/list]",
+  "html": "<ol type=\"a\"><li>x</li></ol>"
+ },
+ {
+  "id": "list_upper_roman",
+  "source": "[list=I][*]x[/list]",
+  "html": "<ol type=\"I\"><li>x</li></ol>"
+ },
+ {
+  "id": "list_disc",
+  "source": "[list type=disc][*]x[/list]",
+  "html": "<ul><li>x</li></ul>"
+ },
+ {
+  "id": "list_unknown_type",
+  "source": "[list=zigzag][*]x[/list]",
+  "html": "<ul><li>x</li></ul>"
+ },
+ {
+  "id": "list_nested",
+  "source": "[list][*]a[list][*]b[/list][/list]",
+  "html": "<ul><li>a<ul><li>b</li></ul></li></ul>"
+ },
+ {
+  "id": "list_lines",
+  "source": "[list]\none\n\ntwo\n[/list]",
+  "html": "<ul><li>one</li><li>two</li></ul>"
+ },
+ {
+  "id": "list_item_lines",
+  "source": "[list]\n[*]a\nb\n[*]c\n[/list]",
+  "html": "<ul><li>a<br>\nb</li><li>c</li></ul>"
+ },
+ {
+  "id": "table_on_lines",
+  "source": "[table]\n[tr]\n[th]a[/th]\n[td]b\nc[/td]\n[/tr]\n[/table]",
+  "html": "<table class=\"agora-table\"><tr><th>a</th><td>b<br>\nc</td></tr></table>"
+ },
+ {
+  "id": "table_stray_text",
+  "source": "[table][tr]stray[td]x[/td][/tr][/table]",
+  "html": "<table class=\"agora-table\"><tr><td>stray</td><td>x</td></tr></table>"
+ },
+ {
+  "id": "center",
+  "source": "[center]x[/center]",
+  "html": "<div style=\"text-align: center\">x</div>"
+ },
+ {
+  "id": "left",
+  "source": "[left]x[/left]",
+  "html": "<div style=\"text-align: left\">x</div>"
+ },
+ {
+  "id": "right",
+  "source": "[right]x[/right]",
+  "html": "<div style=\"text-align: right\">x</div>"
+ },
+ {
+  "id": "member_with_id",
+  "source": "[member=7]Bob Smith[/member]",
+  "mention_links": {
+   "Bob Smith": "/u/7/"
+  },
+  "html": "<a href=\"/u/7/\" class=\"agora-member-link\">@Bob Smith</a>"
+ },
+ {
+  "id": "member_unresolved",
+  "source": "[member]zed[/member]",
+  "html": "@zed"
+ },
+ {
+  "id": "member_empty",
+  "source": "[member] [/member]",
+  "html": "[member] [/member]"
+ },
+ {
+  "id": "br",
+  "source": "a[br]b[hr]",
+  "html": "a<br>b<hr>"
+ },
+ {
+  "id": "pre",
+  "source": "[pre][b]x[/b]\ny[/pre]",
+  "html": "<pre><strong>x</strong>\ny</pre>"
+ },
+ {
+  "id": "pre_leading_newline",
+  "source": "[pre]\n\nx[/pre]",
+  "html": "<pre>\n\nx</pre>"
+ },
+ {
+  "id": "tt",
+  "source": "[tt]@bob[/tt]",
+  "mention_links": {
+   "bob": "/u/bob/"
+  },
+  "html": "<code>@bob</code>"
+ },
+ {
+  "id": "glow",
+  "source": "[glow=red,2,300]x[/glow]",
+  "html": "<span class=\"agora-glow\">x</span>"
+ },
+ {
+  "id": "shadow",
+  "source": "[shadow=red,left]x[/shadow]",
+  "html": "<span class=\"agora-shadow\">x</span>"
+ },
+ {
+  "id": "move",
+  "source": "[move]x[/move]",
+  "html": "<span class=\"agora-move\">x</span>"
+ },
+ {
+  "id": "me",
+  "source": "[me=Bob]waves[/me]",
+  "html": "<div class=\"agora-me\">* Bob waves</div>"
+ },
+ {
+  "id": "me_without_name",
+  "source": "[me]waves[/me]",
+  "html": "[me]waves[/me]"
+ },
+ {
+  "id": "abbr",
+  "source": "[abbr=Hypertext]HT[/abbr]",
+  "html": "<abbr title=\"Hypertext\">HT</abbr>"
+ },
+ {
+  "id": "acronym",
+  "source": "[acronym=World Health Organization]WHO[/acronym]",
+  "html": "<abbr title=\"World Health Organization\">WHO</abbr>"
+ },
+ {
+  "id": "abbr_without_title",
+  "source": "[abbr]HT[/abbr]",
+  "html": "HT"
+ },
+ {
+  "id": "nobbc",
+  "source": "[nobbc][b]x[/b][/nobbc]",
+  "html": "[b]x[/b]"
+ },
+ {
+  "id": "left_out",
+  "source": "[ftp]x[/ftp][nsfw]y[/nsfw][html]<b>z</b>[/html]",
+  "html": "[ftp]x[/ftp][nsfw]y[/nsfw][html]&lt;b&gt;z&lt;/b&gt;[/html]"
+ },
+ {
+  "id": "entity_typed",
+  "source": "&amp;",
+  "html": "&amp;amp;"
+ },
+ {
+  "id": "mention",
+  "source": "hi @alice, @bob",
+  "mention_links": {
+   "alice": "/u/alice/"
+  },
+  "html": "hi <a href=\"/u/alice/\" class=\"agora-mention\">@alice</a>, @bob"
+ },
+ {
+  "id": "mention_case",
+  "source": "@ALICE",
+  "mention_links": {
+   "alice": "/u/alice/"
+  },
+  "html": "@ALICE"
+ },
+ {
+  "id": "mention_in_code",
+  "source": "[code]@alice[/code]",
+  "mention_links": {
+   "alice": "/u/alice/"
+  },
+  "html": "<pre><code>@alice</code></pre>"
+ },
+ {
+  "id": "mention_in_label",
+  "source": "[url=/x]@alice[/url]",
+  "mention_links": {
+   "alice": "/u/alice/"
+  },
+  "html": "<a href=\"/x\" rel=\"nofollow noopener\">@alice</a>"
+ },
+ {
+  "id": "mention_bad_link",
+  "source": "@alice",
+  "mention_links": {
+   "alice": "javascript:x"
+  },
+  "html": "@alice"
+ },
+ {
+  "id": "mis_nested",
+  "source": "[b][quote]x[/b][/quote]",
+  "html": "<strong>[quote]x</strong>[/quote]"
+ },
+ {
+  "id": "corpus_image_size",
+  "source": "[img width=640 height=480]http://pics.example/cat.jpg[/img]",
+  "html": "<img src=\"http://pics.example/cat.jpg\" alt=\"\" loading=\"lazy\" width=\"640\" height=\"480\">"
+ },
+ {
+  "id": "corpus_image_one_side",
+  "source": "before [img height=99]http://pics.example/a.png[/img] after",
+  "html": "before <img src=\"http://pics.example/a.png\" alt=\"\" loading=\"lazy\" height=\"99\"> after"
+ },
+ {
+  "id": "corpus_quoted_author",
+  "source": "[quote=\"Bob Smith\"]hi[/quote]",
+  "html": "<blockquote class=\"agora-quote\" data-author=\"Bob Smith\"><cite>Bob Smith</cite>hi</blockquote>"
+ },
+ {
+  "id": "corpus_url_without_host",
+  "source": "[url=http://]my site[/url]",
+  "html": "my site"
+ },
+ {
+  "id": "corpus_url_space_in_host",
+  "source": "[url=http://my site]my site[/url]",
+  "html": "my site"
+ },
+ {
+  "id": "corpus_empty_email",
+  "source": "write to [email][/email]",
+  "html": "write to "
+ },
+ {
+  "id": "corpus_url_in_url",
+  "source": "[url=http://a.example/][url=http://b.example/]x[/url][/url]",
+  "html": "<a href=\"http://a.example/\" rel=\"nofollow noopener\">x</a>"
+ },
+ {
+  "id": "corpus_image_in_image",
+  "source": "[img][img]http://pics.example/a.png[/img][/img]",
+  "html": ""
+ },
+ {
+  "id": "corpus_bracket_in_url",
+  "source": "[url=http://a.example/x[/url]x[/url]",
+  "html": "[url=http://a.example/x[/url]x[/url]"
+ },
+ {
+  "id": "corpus_keyed_url",
+  "source": "[url url=http://a.example/x]label[/url]",
+  "html": "<a href=\"http://a.example/x\" rel=\"nofollow noopener\">label</a>"
+ },
+ {
+  "id": "corpus_unfinished_quote",
+  "source": "[quote author=Bob link=topic=1.msg2#msg2 a note\nthat goes on[/quote]",
+  "html": "[quote author=Bob link=topic=1.msg2#msg2 a note<br>\nthat goes on[/quote]"
+ },
+ {
+  "id": "corpus_quote_with_subject_link",
+  "source": "[quote author=Ann Lee link=topic=12.msg345#msg345 date=1100000000]hi[/quote]",
+  "html": "<blockquote class=\"agora-quote\" data-author=\"Ann Lee\"><cite>Ann Lee</cite>hi</blockquote>"
+ },
+ {
+  "id": "corpus_stage_directions",
+  "source": "[sighs] Well. [/rant]",
+  "html": "[sighs] Well. [/rant]"
+ },
+ {
+  "id": "corpus_flash",
+  "source": "[flash=200,200]http://a.example/x.swf[/flash]",
+  "html": "[flash=200,200]http://a.example/x.swf[/flash]"
+ },
+ {
+  "id": "corpus_color_without_value",
+  "source": "[color]x[/color]",
+  "html": "x"
+ },
+ {
+  "id": "corpus_item_without_list",
+  "source": "[li]a[/li] [*]b",
+  "html": "[li]a[/li] [*]b"
+ },
+ {
+  "id": "corpus_crossed",
+  "source": "[i][b]a[/i]b[/b]",
+  "html": "<em>[b]a</em>b[/b]"
+ }
+]

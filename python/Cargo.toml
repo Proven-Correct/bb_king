@@ -1,0 +1,33 @@
+# The CPython extension module bb_king._native: a thin layer over the core crate.
+# Built by maturin (see pyproject.toml at the root); never published as a crate.
+[package]
+name = "bb_king_python"
+description = "CPython binding for bb_king"
+publish = false
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+# Exercised by the Python suite: a Rust test harness would need libpython, which
+# an extension module deliberately does not link.
+test = false
+doctest = false
+
+[features]
+# Test builds only: makes parsing one particular text panic, to check that a panic
+# becomes an exception.
+force-panic = []
+
+[dependencies]
+bb_king = { path = "../crates/bb_king" }
+pyo3 = { version = "0.30.1", features = ["abi3-py312"] }
+
+[build-dependencies]
+pyo3-build-config = "0.30.1"

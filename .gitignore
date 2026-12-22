@@ -1,0 +1,21 @@
+# Build output, environments and local test data. The SMF corpus must never be committed.
+/target/
+/fuzz/target/
+/fuzz/corpus/
+/fuzz/artifacts/
+/fuzz/coverage/
+/dist/
+/.venv/
+__pycache__/
+*.so
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+lcov.info
+*.sql
+.DS_Store
+/graphify-out/
+/.claude/
+/docs/

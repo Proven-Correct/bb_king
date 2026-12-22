@@ -1,0 +1,6 @@
+# Pins the compiler so that local builds and CI agree. Bump it in its own
+# commit: new releases add lints that can turn CI red.
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy", "llvm-tools-preview"]
+profile = "minimal"

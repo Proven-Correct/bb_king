@@ -1,0 +1,108 @@
+# Builds the wheels and the source distribution and tests them. Started by hand, or
+# by release.yml. It publishes nothing: the files are artifacts of the run.
+name: Wheels
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  # One abi3 wheel per platform serves CPython 3.12 and every later version.
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: manylinux-x86_64, os: ubuntu-24.04, target: x86_64-unknown-linux-gnu, manylinux: "2_28" }
+          - { name: manylinux-aarch64, os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu, manylinux: "2_28" }
+          - { name: musllinux-x86_64, os: ubuntu-24.04, target: x86_64-unknown-linux-musl, manylinux: musllinux_1_2 }
+          - { name: musllinux-aarch64, os: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl, manylinux: musllinux_1_2 }
+          - { name: macos-arm64, os: macos-latest, target: aarch64-apple-darwin, manylinux: "off" }
+          - { name: macos-x86_64, os: macos-latest, target: x86_64-apple-darwin, manylinux: "off" }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: PyO3/maturin-action@v1
+        with:
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.manylinux }}
+          args: --release --locked --out dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel-${{ matrix.name }}
+          path: dist/*.whl
+          if-no-files-found: error
+
+  sdist:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: PyO3/maturin-action@v1
+        with:
+          command: sdist
+          args: --out dist
+      - run: rustup toolchain install
+      - name: Build the package from the source distribution alone
+        run: |
+          mkdir /tmp/alone
+          pip wheel --no-deps --wheel-dir /tmp/alone dist/*.tar.gz
+          pip install --no-deps /tmp/alone/*.whl
+          cd /tmp/alone
+          python -c "import bb_king; assert bb_king.to_html('[b]x[/b]') == '<strong>x</strong>'"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdist
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  test:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - { name: manylinux-x86_64, os: ubuntu-24.04 }
+          - { name: manylinux-aarch64, os: ubuntu-24.04-arm }
+          - { name: macos-arm64, os: macos-latest }
+        python: ["3.12", "3.13", "3.14"]
+    runs-on: ${{ matrix.platform.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@v5
+        with:
+          name: wheel-${{ matrix.platform.name }}
+          path: dist
+      - run: python -m pip install dist/*.whl pytest hypothesis nh3
+      - run: python -m pytest
+
+  test-musl:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - { name: musllinux-x86_64, os: ubuntu-24.04 }
+          - { name: musllinux-aarch64, os: ubuntu-24.04-arm }
+        python: ["3.12", "3.13", "3.14"]
+    runs-on: ${{ matrix.platform.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          name: wheel-${{ matrix.platform.name }}
+          path: dist
+      - run: >
+          docker run --rm -v "$PWD:/src" -w /src python:${{ matrix.python }}-alpine
+          sh -c "python -m pip install dist/*.whl pytest hypothesis nh3 && python -m pytest"
+
+  untested:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "The macos-x86_64 wheel is cross-built and **not tested**." >> "$GITHUB_STEP_SUMMARY"

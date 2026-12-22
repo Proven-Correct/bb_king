@@ -1,0 +1,33 @@
+# The core crate: parser, tree, renderers and dialect registry. No unsafe code and
+# no dependency on Python, so Rust users get exactly what the wheel contains.
+[package]
+name = "bb_king"
+description = "BBCode to defanged HTML and plain text, through one parse to a tree"
+readme = "../../README.md"
+keywords = ["bbcode", "html", "forum", "parser", "smf"]
+categories = ["parser-implementations", "text-processing"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+regex = "1.13.2"
+serde_json = "1.0.157"
+url = "2"
+
+[dev-dependencies]
+criterion = "0.8.2"
+html5ever = "0.40.1"
+markup5ever_rcdom = "0.40.1"
+proptest = "1.12.0"
+serde_json = "1.0.157"
+url = "2"
+
+[[bench]]
+name = "parse_and_render"
+harness = false

@@ -1,0 +1,140 @@
+# Gating checks: formatting, lints, types and tests. scripts/check.sh runs the same
+# ones locally. Coverage only reports.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  # Not limited to PRs based on main, so stacked PRs are checked too.
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo doc --workspace --no-deps --locked
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny
+      - run: cargo deny --locked check
+
+  rust:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest
+      - run: cargo nextest run --workspace --locked --no-tests=pass
+      - run: cargo test --doc -p bb_king --locked
+
+  msrv:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install 1.88 --profile minimal
+      # The core crate only: its users are who the promise is for.
+      - run: cargo +1.88 build -p bb_king --locked
+
+  python:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13", "3.14"]
+    runs-on: ubuntu-24.04
+    env:
+      UV_PYTHON: ${{ matrix.python }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked
+      - run: uv run maturin develop --locked --features force-panic
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run python -m mypy.stubtest bb_king
+      - run: uv run pytest
+
+  # Report-only: only the steps that measure may fail without failing the job.
+  coverage:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-llvm-cov
+      - name: Measure the core crate
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          {
+            echo '```'
+            cargo llvm-cov -p bb_king --locked
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # Also report-only: shared runners are too noisy to gate on.
+  benchmarks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      - name: Run the benchmarks
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          {
+            echo '```'
+            cargo bench -p bb_king --locked --bench parse_and_render -- --output-format bencher
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY" | tee benchmarks.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmarks-${{ github.sha }}
+          path: benchmarks.txt
+
+  fuzz:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install nightly --profile minimal
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: fuzz
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-fuzz
+      - working-directory: fuzz
+        # The prebuilt cargo-fuzz is a musl program and would build for musl, where
+        # sanitizers do not work.
+        run: >
+          cargo +nightly fuzz run document --target x86_64-unknown-linux-gnu --
+          -dict=bbcode.dict -max_total_time=120 -max_len=4000

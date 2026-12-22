@@ -1,0 +1,5 @@
+# PyO3 builds python/ as an extension module, which must not link libpython: the
+# interpreter that imports it supplies those symbols. maturin sets this itself;
+# setting it here lets plain "cargo build --workspace" work too.
+[env]
+PYO3_BUILD_EXTENSION_MODULE = "1"
