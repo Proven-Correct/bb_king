@@ -1,11 +1,12 @@
-# Python packaging for bb_king, and the configuration of the Python-side tools.
+# Python packaging, and the configuration of the Python-side tools.
 # The compiled module is python/Cargo.toml; the package itself is python/bb_king.
 [build-system]
 requires = ["maturin>=1.12,<2"]
 build-backend = "maturin"
 
 [project]
-name = "bb_king"
+# Not the name of the module: PyPI refuses "bb_king" because "bbking" exists.
+name = "bb-code-king"
 dynamic = ["version"]
 description = "BBCode to defanged HTML and plain text, through one parse to a tree"
 readme = "README.md"

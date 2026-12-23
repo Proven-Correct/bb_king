@@ -71,7 +71,7 @@ wheels = [
 ]
 
 [[package]]
-name = "bb-king"
+name = "bb-code-king"
 source = { virtual = "." }
 
 [package.dev-dependencies]
