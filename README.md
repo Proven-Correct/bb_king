@@ -5,9 +5,11 @@ A library that converts BBCode to HTML and plain text, written in Rust with a Py
 ## Installing
 
 ```sh
-pip install bb_king    # CPython 3.12 and later; wheels for Linux and macOS
-cargo add bb_king      # Rust 1.88 and later
+pip install bb-code-king    # CPython 3.12 and later; wheels for Linux and macOS
+cargo add bb_king           # Rust 1.88 and later
 ```
+
+The name on PyPI is `bb-code-king`; the module is `bb_king`.
 
 ## Python
 
