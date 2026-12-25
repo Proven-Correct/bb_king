@@ -7,9 +7,11 @@ A release goes to PyPI (`bb-code-king`: six wheels and the source distribution) 
 1. Raise `version` in `Cargo.toml` (the wheel takes it from there), and run `cargo check` in the root and `cargo +nightly check` in `fuzz/` to update both lock files.
 2. Run `scripts/check.sh`, and merge with CI green.
 3. Start the *Wheels* workflow by hand if the build or its dependencies changed. It publishes nothing.
-4. Tag the commit on `main` and push the tag. The *Release* workflow does the rest.
+4. In a clone of the public repository, `Proven-Correct/bb_king`, tag the commit on `main` that has the new version, and push the tag. The *Release* workflow does the rest. PyPI and crates.io trust only that repository; in any other copy the workflow is skipped.
 
 ```sh
+git clone https://github.com/Proven-Correct/bb_king.git
+cd bb_king
 git tag -a v<version> -m "bb_king <version>"
 git push origin v<version>
 ```
