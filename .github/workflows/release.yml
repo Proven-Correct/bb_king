@@ -1,6 +1,8 @@
 # Publishes a release when a tag v<version> is pushed: the wheels and the source
 # distribution to PyPI, then the crate to crates.io. Both registries trust this workflow
 # by name (OIDC), so no token is stored. A published version can never be replaced.
+# They trust it only in Proven-Correct/bb_king, so a tag pushed to any other copy of the
+# repository releases nothing: "version" is skipped, and every other job needs it.
 name: Release
 
 on:
@@ -16,6 +18,7 @@ concurrency:
 
 jobs:
   version:
+    if: github.repository == 'Proven-Correct/bb_king'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
